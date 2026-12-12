@@ -1,6 +1,20 @@
 # Sanity Studio Setup
 
-This project includes an embedded Sanity Studio for managing blog content.
+This project includes an embedded Sanity Studio for managing blog content and project screenshots.
+
+## Upload project screenshots
+
+1. Open `http://localhost:3000/studio` while the site is running locally and sign in to your existing Sanity account.
+2. Choose **Projects**, then one of the six project names.
+3. Upload the main **Screenshot** and add its **Image description**.
+4. Optionally add a **Dark mode screenshot**; otherwise the main image is used in both themes.
+5. Click **Publish**. The screenshot appears in the project collection and the individual project page.
+
+Use the `localhost` address for local Studio access so it matches the project's allowed origin. The deployed site uses `/studio`; the legacy `/admin` address redirects there.
+
+Project image data refreshes on a 60-second interval. Refresh the project page again after a minute if the old image is still visible. For immediate refreshes, include `projectMedia` in the webhook filter documented in `WEBHOOK_SETUP.md`.
+
+Local images remain as fallbacks until screenshots are published. Nillar keeps its company graphic as the fallback. Unpublishing screenshot settings restores those fallbacks. No screenshots are added to the minimal homepage.
 
 ## Setup Instructions
 

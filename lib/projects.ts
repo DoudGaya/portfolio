@@ -1,4 +1,5 @@
 import type { StaticImageData } from 'next/image'
+import type { ProjectSlug } from './project-catalog'
 import stablebricks from '@/public/stb.png'
 import metrohuts from '@/public/metrohuts.png'
 import jigawa from '@/public/jictde.png'
@@ -9,9 +10,17 @@ import npm from '@/public/npm.png'
 
 export type ProjectCategory = 'Software & payments' | 'Real estate' | 'Public sector' | 'Developer tools' | 'Research'
 
+export interface ProjectScreenshot {
+  src: string
+  alt: string
+  width: number
+  height: number
+  blurDataURL?: string
+}
+
 export interface Project {
   id: string
-  slug: string
+  slug: ProjectSlug
   name: string
   category: ProjectCategory
   description: string
@@ -25,6 +34,8 @@ export interface Project {
   imgDark: StaticImageData
   imageAlt: string
   featured?: boolean
+  screenshot?: ProjectScreenshot
+  darkScreenshot?: ProjectScreenshot
 }
 
 export const projects: Project[] = [

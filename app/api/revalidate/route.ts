@@ -19,6 +19,13 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const documentType = body._type
 
+    if (documentType === 'projectMedia') {
+      revalidateTag('project-media')
+      revalidatePath('/projects')
+      // Refresh all six pages, including when screenshots are unpublished or deleted.
+      revalidatePath('/projects/[slug]', 'page')
+    }
+
     // Revalidate blog pages when blog posts are updated
     if (documentType === 'post') {
       revalidateTag('posts')

@@ -1,11 +1,14 @@
 import { ProjectExplorer } from '@/components/ProjectExplorer'
 import { ContactSection } from '@/components/ContactSection'
-import { projects } from '@/lib/projects'
+import { getProjects } from '@/lib/project-media'
 import { jsonLd, pageMetadata, site } from '@/lib/site'
 
 export const metadata = pageMetadata('Projects', 'Explore projects by Abdulrahman Dauda Gaya: Nillar, Stablebricks, Jigawa ICT, MetroHuts, NPM-Packager AI, and CCSA Cosmopolitan. Software built for practical impact.', '/projects')
 
-export default function ProjectsPage() {
+export const revalidate = 60
+
+export default async function ProjectsPage() {
+  const projects = await getProjects()
   const structuredData = {
     '@context': 'https://schema.org', '@type': 'CollectionPage',
     name: 'Projects by Abdulrahman Dauda Gaya', url: `${site.url}/projects`,

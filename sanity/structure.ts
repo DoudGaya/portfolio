@@ -1,15 +1,38 @@
 import type {StructureResolver} from 'sanity/structure'
+import { ImageIcon } from '@sanity/icons'
+import { projectCatalog } from '../lib/project-catalog'
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title('Blog')
+    .title('Portfolio')
     .items([
+      S.listItem()
+        .id('projects')
+        .title('Projects')
+        .icon(ImageIcon)
+        .child(
+          S.list()
+            .title('Project screenshots')
+            .items(projectCatalog.map(project =>
+              S.listItem()
+                .id(project.slug)
+                .title(project.name)
+                .icon(ImageIcon)
+                .child(
+                  S.document()
+                    .schemaType('projectMedia')
+                    .documentId(project.mediaDocumentId)
+                    .title(project.name)
+                    .initialValueTemplate('project-media', { projectSlug: project.slug }),
+                ),
+            )),
+        ),
+      S.divider(),
       S.documentTypeListItem('post').title('Posts'),
-      S.documentTypeListItem('category').title('Categories'),
       S.documentTypeListItem('author').title('Authors'),
       S.divider(),
       ...S.documentTypeListItems().filter(
-        (item) => item.getId() && !['post', 'category', 'author'].includes(item.getId()!),
+        (item) => item.getId() && !['post', 'author', 'projectMedia'].includes(item.getId()!),
       ),
     ])

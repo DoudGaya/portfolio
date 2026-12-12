@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
-    return [{ source: '/services', destination: '/about', permanent: true }]
+    return [
+      { source: '/services', destination: '/about', permanent: true },
+      { source: '/admin/:path*', destination: '/studio/:path*', permanent: false },
+    ]
   },
   transpilePackages: ['framer-motion', '@sanity/ui'],
   images: {

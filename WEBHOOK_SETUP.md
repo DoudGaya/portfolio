@@ -38,21 +38,23 @@ Generate a secure random string for the webhook secret.
      ```
      Authorization: Bearer your-super-secret-webhook-key-here
      ```
-   - **Filter**: `_type == "post"` (only trigger for blog posts)
+   - **Filter**: `_type in ["post", "projectMedia"]` (blog posts and project screenshots)
+   - **Projection**: `{_id, _type, slug, projectSlug}`
+   - Enable create, update, and delete events so unpublishing restores fallback images.
 
 ### 3. Test the Setup
 
-1. Publish a new blog post in Sanity Studio
+1. Publish a blog post or upload a screenshot under **Projects** in Sanity Studio
 2. Check your deployment logs to see the revalidation happening
-3. Visit your blog page - the new post should appear immediately
+3. Visit the corresponding blog or project page and check the published change
 
 ## How It Works
 
 ### Revalidation Strategy
 
-1. **Time-based Revalidation**: Pages revalidate every 60 seconds automatically
+1. **Time-based Revalidation**: Project screenshots revalidate after 60 seconds; blog content uses a 300-second interval
 2. **On-demand Revalidation**: Webhook triggers instant revalidation when content changes
-3. **Targeted Revalidation**: Only revalidates affected pages (blog listing + specific post)
+3. **Targeted Revalidation**: Blog changes refresh the blog listing and article. Project screenshot changes refresh the project collection and project pages.
 
 ### API Endpoint
 

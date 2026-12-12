@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ProjectCard } from '@/components/Projects'
+import { ProjectCard } from '@/components/ProjectCard'
 import type { Project } from '@/lib/projects'
 
 export function ProjectExplorer({ projects }: { projects: Project[] }) {

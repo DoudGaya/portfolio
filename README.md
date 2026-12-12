@@ -14,13 +14,17 @@ Copy `.env.example` to `.env.local` to override the production site URL or Sanit
 ## Content
 
 - `lib/site.ts`: identity, canonical site URL, contact details, social profiles, and shared metadata.
-- `lib/projects.ts`: all six projects, categories, case-study copy, links, and project images. Mark a project `featured` to include it on the overview.
+- `lib/projects.ts`: all six projects, categories, case-study copy, links, and fallback images. Mark a project `featured` to include it on the overview.
+- `/studio` → **Projects**: choose a project, upload its **Screenshot**, add an image description, and click **Publish**. An optional **Dark mode screenshot** can provide a different image for dark mode.
+- `lib/project-catalog.ts`: the six project entries and their Studio screenshot settings.
 - `app/page.tsx`: minimal text-only introduction, selected project links, and contact link.
 - `app/about/page.tsx`: personal story and areas of work.
 - `app/portfolio.css`: responsive portfolio design, using the light/dark tokens in `app/globals.css`.
 - `/studio`: the existing Sanity authoring experience. Published posts populate `/blog` automatically.
 
-Nillar is presented as a software and technology company, including NillarPay and related business solutions. Its former magazine artwork is deliberately replaced by a company visual. Project impacts describe the purpose and value of the work without unverified revenue, user counts, or testimonials.
+Published Sanity screenshots appear in the project collection and the individual project pages. Drafts are not shown. If no screenshot is published, the existing local image remains; Nillar uses its company visual until an upload replaces it. Unpublishing screenshot settings restores that fallback. The minimal homepage remains text only.
+
+Screenshots support Sanity cropping, image descriptions, and loading placeholders. If the optional dark screenshot is empty, the main upload is used in both themes. Project impacts describe the purpose and value of the work without unverified revenue, user counts, or testimonials.
 
 ## Navigation
 
@@ -40,7 +44,7 @@ The first visit follows the operating system theme. The theme toggle persists th
 - `NEXT_PUBLIC_SITE_URL` controls canonical and sitemap URLs. Set it to the final production domain.
 - `NEXT_PUBLIC_GOOGLE_VERIFICATION` is optional. No placeholder verification token is emitted.
 
-The existing Sanity webhook refreshes the writing cache, homepage, article routes, and sitemap after a post changes. Configure `SANITY_WEBHOOK_SECRET` in the deployment environment as described in `WEBHOOK_SETUP.md`.
+Project screenshots use a 60-second revalidation interval. Updates are fetched on subsequent requests; if an old image appears immediately after publishing, refresh again after a minute. For immediate invalidation, the existing webhook also supports `projectMedia` changes; include that type in its filter. Configure `SANITY_WEBHOOK_SECRET` in the deployment environment as described in `WEBHOOK_SETUP.md`.
 
 ## Verify
 
