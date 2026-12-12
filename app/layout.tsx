@@ -1,78 +1,62 @@
+import type { Metadata, Viewport } from 'next'
+import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
-import './globals.css'
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import { Analytics } from "@vercel/analytics/next"
 import { Navbar } from '@/components/Navbar'
-
-const inter = Inter({ subsets: ['latin'] })
+import { Footer } from '@/components/Footer'
+import { jsonLd, site } from '@/lib/site'
+import './globals.css'
+import './portfolio.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://doudgaya.xyz'),
-  title: 'Hire Full Stack Developer | Abdulrahman Dauda Gaya - Next.js SaaS Expert',
-  description: 'Nigerian software developer & CTO specializing in full-stack web development for startups. Build fast, scalable SaaS, fintech & real estate platforms. $5K-$30K projects.',
-  keywords: 'hire full stack developer, Next.js SaaS expert, Nigerian software developer for startups, full stack web developer, React Node.js developer, startup CTO, SaaS development',
-  authors: [{ name: 'Abdulrahman Dauda Gaya' }],
-  creator: 'Abdulrahman Dauda Gaya',
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name} — Founder & Technologist`, template: `%s | ${site.name}` },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  applicationName: site.name,
   openGraph: {
-    title: 'Hire Full Stack Developer | Abdulrahman Dauda Gaya',
-    description: 'Full-stack developer & CTO with 8+ years building SaaS, fintech, and real estate platforms. Turn your ideas into production-ready applications.',
-    url: 'https://doudgaya.xyz',
-    siteName: 'Abdulrahman Dauda Gaya - Full Stack Developer',
-    images: [
-      {
-        url: '/og?title=Hire Full Stack Developer | Abdulrahman Dauda Gaya&description=Full-stack developer & CTO specializing in SaaS, fintech, and real estate platforms',
-        width: 1200,
-        height: 630,
-        alt: 'Abdulrahman Dauda Gaya - Full Stack Developer',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
+    title: `${site.name} — Founder & Technologist`, description: site.description,
+    siteName: site.name, type: 'website', locale: 'en_NG',
+    images: [{ url: '/og', width: 1200, height: 630, alt: `${site.name} — Founder & Technologist` }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Hire Full Stack Developer | Abdulrahman Dauda Gaya',
-    description: 'Full-stack developer & CTO specializing in scalable web platforms for startups.',
-    images: ['/og?title=Hire Full Stack Developer | Abdulrahman Dauda Gaya&description=Full-stack developer & CTO specializing in SaaS, fintech, and real estate platforms'],
-  },
+  twitter: { card: 'summary_large_image', creator: '@doudgaya', images: ['/og'] },
   robots: {
-    index: true,
-    follow: true,
-    nocache: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    index: true, follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || 'your-google-verification-code',
-  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION } } : {}),
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = {
+  width: 'device-width', initialScale: 1,
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f8f7f4' }, { media: '(prefers-color-scheme: dark)', color: '#151515' }],
+  colorScheme: 'light dark',
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person', '@id': `${site.url}/#person`, name: site.name,
+        alternateName: ['Abdulrahman Gaya', 'doudgaya'], url: site.url,
+        jobTitle: 'Founder & Technologist', description: site.description,
+        sameAs: site.socials.map(social => social.url),
+        knowsAbout: ['Software development', 'Financial technology', 'Digital public infrastructure', 'Product development'],
+      },
+      { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, description: site.description, publisher: { '@id': `${site.url}/#person` }, inLanguage: 'en' },
+    ],
+  }
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-        >
-          <div className="flex min-h-screen flex-col py-4 px-6 ">
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <a href="#main-content" className="skip-link">Skip to content</a>
           <Navbar />
+          <div id="main-content" tabIndex={-1}>{children}</div>
+          <Footer />
           <Analytics />
-            {children}
-          </div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
         </ThemeProvider>
       </body>
     </html>

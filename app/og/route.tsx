@@ -1,85 +1,18 @@
+import { ImageResponse } from 'next/og'
+import { site } from '@/lib/site'
+
 export const runtime = 'edge'
 
 export async function GET(request: Request) {
-  try {
-    const { searchParams } = new URL(request.url)
-    const title = searchParams.get('title') || 'Hire Full Stack Developer | Abdulrahman Dauda Gaya'
-    const description = searchParams.get('description') || 'Full-stack developer & CTO specializing in SaaS, fintech, and real estate platforms'
-
-    // Simple HTML response for OG image generation
-    const html = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <meta charset="utf-8">
-          <style>
-            body {
-              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-              width: 1200px;
-              height: 630px;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              font-family: 'Inter', sans-serif;
-              color: white;
-              margin: 0;
-              padding: 40px;
-              box-sizing: border-box;
-            }
-            .container {
-              background: rgba(255, 255, 255, 0.1);
-              border-radius: 20px;
-              padding: 60px;
-              backdrop-filter: blur(10px);
-              border: 1px solid rgba(255, 255, 255, 0.2);
-              text-align: center;
-              max-width: 800px;
-            }
-            .title {
-              font-size: 48px;
-              font-weight: bold;
-              margin-bottom: 20px;
-              line-height: 1.2;
-            }
-            .description {
-              font-size: 24px;
-              opacity: 0.9;
-              line-height: 1.4;
-              margin-bottom: 30px;
-            }
-            .tech {
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              gap: 15px;
-              font-size: 18px;
-              opacity: 0.8;
-            }
-          </style>
-        </head>
-        <body>
-          <div class="container">
-            <div class="title">${title}</div>
-            <div class="description">${description}</div>
-            <div class="tech">
-              <div>🚀 Next.js</div>
-              <div>⚡ TypeScript</div>
-              <div>🎯 SaaS Expert</div>
-            </div>
-          </div>
-        </body>
-      </html>
-    `
-
-    return new Response(html, {
-      headers: {
-        'Content-Type': 'text/html',
-      },
-    })
-  } catch (e: any) {
-    console.log(`${e.message}`)
-    return new Response(`Failed to generate the image`, {
-      status: 500,
-    })
-  }
+  const { searchParams } = new URL(request.url)
+  const title = (searchParams.get('title') || 'Building ideas into things that matter.').slice(0, 110)
+  const description = (searchParams.get('description') || 'Founder. Technologist. A builder at heart.').slice(0, 180)
+  return new ImageResponse(
+    <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', background: '#f8f7f4', color: '#202020', padding: '56px 65px', fontFamily: 'sans-serif' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}><div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 58, height: 58, border: '1px solid #77766f', borderRadius: 4, fontSize: 32, fontFamily: 'serif' }}>ag.</div><div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}><div style={{ fontSize: 22 }}>{site.name}</div><div style={{ fontSize: 14, color: '#686861' }}>FOUNDER & TECHNOLOGIST</div></div></div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}><div style={{ fontSize: title.length > 65 ? 51 : 69, lineHeight: 1.1, letterSpacing: '-2px', maxWidth: 1010 }}>{title}</div><div style={{ fontSize: 23, lineHeight: 1.5, color: '#686861', maxWidth: 990 }}>{description}</div></div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #d8d7d1', paddingTop: 22, fontSize: 16, color: '#686861' }}><div>Technology · Entrepreneurship · Public impact</div><div>{new URL(site.url).hostname}</div></div>
+    </div>,
+    { width: 1200, height: 630, headers: { 'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800' } },
+  )
 }

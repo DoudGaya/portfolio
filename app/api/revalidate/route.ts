@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 
 export async function POST(request: NextRequest) {
   try {
@@ -21,6 +21,8 @@ export async function POST(request: NextRequest) {
 
     // Revalidate blog pages when blog posts are updated
     if (documentType === 'post') {
+      revalidateTag('posts')
+      revalidatePath('/sitemap.xml')
       // Revalidate the blog listing page
       revalidatePath('/blog')
       

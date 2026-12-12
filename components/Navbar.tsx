@@ -1,30 +1,74 @@
-import React from 'react'
-import { ModeToggle } from '@/components/dark-mode'
-import Image from 'next/image'
-import Link from 'next/link'
-import logo from '@/public/download.jpeg'
+'use client'
 
-export const Navbar = () => {
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ModeToggle } from '@/components/dark-mode'
+
+const links = [
+  { href: '/', label: 'Overview' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Writing' },
+]
+
+export function Navbar() {
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => {
+    if (!open) return
+    function close(event: KeyboardEvent) {
+      if (event.key === 'Escape') { setOpen(false); triggerRef.current?.focus() }
+    }
+    function outside(event: PointerEvent) {
+      if (!menuRef.current?.contains(event.target as Node) && !triggerRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('keydown', close)
+    document.addEventListener('pointerdown', outside)
+    return () => {
+      document.removeEventListener('keydown', close)
+      document.removeEventListener('pointerdown', outside)
+    }
+  }, [open])
+
+  const isActive = (href: string) => href === '/' ? pathname === href : pathname.startsWith(href)
+
   return (
-    <nav className="max-w-4xl flex justify-between items-center mx-auto w-full py-4 px-4">
-      <Link className='hover:opacity-80 transition-opacity items-center flex space-x-3' href={'/'}>
-        <Image src={logo} height={40} className='h-10 rounded-full w-10' width={40} alt='Abdulrahman Dauda Gaya' />
-        <div className="flex flex-col">
-          <p className='font-bold text-lg'>Abdulrahman Gaya</p>
-          <p className='text-xs text-muted-foreground'>Full Stack Developer</p>
+    <header className="site-header">
+      <div className="page-width nav-inner">
+        <Link href="/" className="brand" aria-label="Abdulrahman Gaya, home">
+          <span className="brand-symbol" aria-hidden="true">ag<span>.</span></span>
+          <span className="brand-name">Abdulrahman Gaya<span className="brand-caption">Founder & technologist</span></span>
+        </Link>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {links.map(link => (
+            <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</Link>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <ModeToggle />
+          <Link href="/contact" className="nav-contact">Let’s talk<ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <button ref={triggerRef} type="button" className="icon-button mobile-trigger" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
-      </Link>
-      
-      <div className="flex items-center gap-6">
-        <div className="hidden md:flex items-center gap-6">
-          <a href="/about" className="text-sm hover:text-primary transition-colors">About</a>
-          <a href="/services" className="text-sm hover:text-primary transition-colors">Services</a>
-          <a href="/projects" className="text-sm hover:text-primary transition-colors">Projects</a>
-          <a href="/blog" className="text-sm hover:text-primary transition-colors">Blog</a>
-          <a href="/contact" className="text-sm hover:text-primary transition-colors">Contact</a>
-        </div>
-        <ModeToggle />
       </div>
-    </nav>
+      {open && (
+        <div ref={menuRef} className="mobile-navigation" id="mobile-navigation">
+          <nav aria-label="Mobile navigation" className="page-width">
+            {[...links, { href: '/contact', label: 'Let’s talk' }].map(link => (
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} aria-current={isActive(link.href) ? 'page' : undefined}>
+                {link.label}<ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
+    </header>
   )
 }

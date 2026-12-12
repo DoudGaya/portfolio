@@ -6,6 +6,8 @@ export const client = createClient({
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
   useCdn: true,
   apiVersion: '2023-05-03',
+  timeout: 8000,
+  maxRetries: 1,
 })
 
 const builder = imageUrlBuilder(client)
