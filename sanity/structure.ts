@@ -1,5 +1,5 @@
 import type {StructureResolver} from 'sanity/structure'
-import { ImageIcon } from '@sanity/icons'
+import { ImageIcon, UserIcon } from '@sanity/icons'
 import { projectCatalog } from '../lib/project-catalog'
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
@@ -7,6 +7,11 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('Portfolio')
     .items([
+      S.listItem()
+        .id('profile')
+        .title('Profile')
+        .icon(UserIcon)
+        .child(S.document().schemaType('profile').documentId('profile').title('Profile')),
       S.listItem()
         .id('projects')
         .title('Projects')
@@ -33,6 +38,6 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem('author').title('Authors'),
       S.divider(),
       ...S.documentTypeListItems().filter(
-        (item) => item.getId() && !['post', 'author', 'projectMedia'].includes(item.getId()!),
+        (item) => item.getId() && !['post', 'author', 'projectMedia', 'profile'].includes(item.getId()!),
       ),
     ])

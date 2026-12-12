@@ -266,7 +266,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .next-project h2 { font-size: 30px; letter-spacing: -1px; font-weight: 400; margin-top: 10px; }
 .about-story-layout { display: grid; grid-template-columns: 1fr 2.2fr; gap: 80px; border-top: 1px solid hsl(var(--border)); padding-top: 46px; }
 .profile-card { align-self: start; padding: 28px 22px; border: 1px solid hsl(var(--border)); border-radius: 5px; }
-.profile-avatar { border-radius: 50%; filter: grayscale(1); margin-bottom: 24px; }
+.profile-avatar { border-radius: 50%; object-fit: cover; aspect-ratio: 1; margin-bottom: 24px; }
+.profile-avatar-fallback { filter: grayscale(1); }
 .profile-card h2 { font-size: 19px; font-weight: 400; letter-spacing: -.6px; }
 .profile-card > p { font-size: 11px; color: hsl(var(--muted-foreground)); margin-top: 8px; }
 .profile-location { display: flex; align-items: center; gap: 8px; font-size: 10px; color: hsl(var(--muted-foreground)); margin-top: 25px; }

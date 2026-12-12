@@ -38,7 +38,7 @@ Generate a secure random string for the webhook secret.
      ```
      Authorization: Bearer your-super-secret-webhook-key-here
      ```
-   - **Filter**: `_type in ["post", "projectMedia"]` (blog posts and project screenshots)
+   - **Filter**: `_type in ["post", "projectMedia", "profile"]` (blog posts, project screenshots, and profile photo)
    - **Projection**: `{_id, _type, slug, projectSlug}`
    - Enable create, update, and delete events so unpublishing restores fallback images.
 
@@ -52,9 +52,9 @@ Generate a secure random string for the webhook secret.
 
 ### Revalidation Strategy
 
-1. **Time-based Revalidation**: Project screenshots revalidate after 60 seconds; blog content uses a 300-second interval
+1. **Time-based Revalidation**: Project screenshots and profile photos revalidate after 60 seconds; blog content uses a 300-second interval
 2. **On-demand Revalidation**: Webhook triggers instant revalidation when content changes
-3. **Targeted Revalidation**: Blog changes refresh the blog listing and article. Project screenshot changes refresh the project collection and project pages.
+3. **Targeted Revalidation**: Blog changes refresh the blog listing and article. Project screenshot changes refresh the project collection and project pages. Profile changes refresh the About page.
 
 ### API Endpoint
 

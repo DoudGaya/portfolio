@@ -2,6 +2,10 @@
 
 This project includes an embedded Sanity Studio for managing blog content and project screenshots.
 
+## Upload your profile photo
+
+For your personal photo, open **Profile** in Studio, upload a **Profile photo**, adjust its crop and focal point, and click **Publish**. The photo appears on the About page. Leave the optional description empty to use your name as its accessible description. Your existing avatar stays visible until you publish a photo; removing or unpublishing the photo restores it. Photo changes use the same 60-second refresh interval as project screenshots.
+
 ## Upload project screenshots
 
 1. Open `http://localhost:3000/studio` while the site is running locally and sign in to your existing Sanity account.

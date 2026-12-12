@@ -14,6 +14,7 @@ Copy `.env.example` to `.env.local` to override the production site URL or Sanit
 ## Content
 
 - `lib/site.ts`: identity, canonical site URL, contact details, social profiles, and shared metadata.
+- `/studio` → **Profile**: upload your **Profile photo**, optionally add a description, then **Publish**. The photo appears on the About page with your chosen crop and focal point; the existing avatar is used until a photo is published. Updates refresh after 60 seconds or immediately through the `profile` webhook event.
 - `lib/projects.ts`: all six projects, categories, case-study copy, links, and fallback images. Mark a project `featured` to include it on the overview.
 - `/studio` → **Projects**: choose a project, upload its **Screenshot**, add an image description, and click **Publish**. An optional **Dark mode screenshot** can provide a different image for dark mode.
 - `lib/project-catalog.ts`: the six project entries and their Studio screenshot settings.
@@ -44,7 +45,7 @@ The first visit follows the operating system theme. The theme toggle persists th
 - `NEXT_PUBLIC_SITE_URL` controls canonical and sitemap URLs. Set it to the final production domain.
 - `NEXT_PUBLIC_GOOGLE_VERIFICATION` is optional. No placeholder verification token is emitted.
 
-Project screenshots use a 60-second revalidation interval. Updates are fetched on subsequent requests; if an old image appears immediately after publishing, refresh again after a minute. For immediate invalidation, the existing webhook also supports `projectMedia` changes; include that type in its filter. Configure `SANITY_WEBHOOK_SECRET` in the deployment environment as described in `WEBHOOK_SETUP.md`.
+Project screenshots and profile photos use a 60-second revalidation interval. Updates are fetched on subsequent requests; if an old image appears immediately after publishing, refresh again after a minute. For immediate invalidation, the existing webhook supports `projectMedia` and `profile` changes; include those types in its filter. Configure `SANITY_WEBHOOK_SECRET` in the deployment environment as described in `WEBHOOK_SETUP.md`.
 
 ## Verify
 

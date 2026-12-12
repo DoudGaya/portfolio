@@ -19,6 +19,11 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const documentType = body._type
 
+    if (documentType === 'profile') {
+      revalidateTag('profile')
+      revalidatePath('/about')
+    }
+
     if (documentType === 'projectMedia') {
       revalidateTag('project-media')
       revalidatePath('/projects')

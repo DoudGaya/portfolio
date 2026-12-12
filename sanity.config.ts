@@ -28,9 +28,9 @@ export default defineConfig({
     ],
   },
   document: {
-    // Screenshot settings are opened through the six controlled project entries.
-    newDocumentOptions: previous => previous.filter(option => !['projectMedia', 'project-media'].includes(option.templateId)),
-    actions: (previous, context) => context.schemaType === 'projectMedia'
+    // Profile and project media are edited through their controlled Studio entries.
+    newDocumentOptions: previous => previous.filter(option => !['projectMedia', 'project-media', 'profile'].includes(option.templateId)),
+    actions: (previous, context) => ['projectMedia', 'profile'].includes(context.schemaType)
       ? previous.filter(action => action.action !== 'duplicate')
       : previous,
   },
